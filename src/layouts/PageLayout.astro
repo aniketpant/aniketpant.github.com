@@ -12,7 +12,7 @@ const { title, slug = '', description } = Astro.props;
 ---
 
 <BaseLayout title={title} slug={slug} description={description}>
-  <ArticleShell title={title} decoColor="var(--color-secondary)" showGradientLine>
+  <ArticleShell title={title}>
     <slot />
   </ArticleShell>
 </BaseLayout>

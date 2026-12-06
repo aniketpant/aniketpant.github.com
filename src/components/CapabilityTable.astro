@@ -26,9 +26,18 @@ const { firstLabel, secondLabel, rows, caption, label } = Astro.props;
   <table class="w-full border-collapse text-left">
     <thead>
       <tr class="border-t border-[var(--border)]">
-        <th class="eyebrow py-2 pr-3 font-medium">surface</th>
-        <th class="eyebrow py-2 pr-3 font-medium">{firstLabel}</th>
-        <th class="eyebrow py-2 font-medium">{secondLabel}</th>
+        <th
+          class="py-2 pr-3 text-left text-[13px] font-medium text-[var(--fg-muted)]"
+          >surface</th
+        >
+        <th
+          class="py-2 pr-3 text-left text-[13px] font-medium text-[var(--fg-muted)]"
+          >{firstLabel}</th
+        >
+        <th
+          class="py-2 text-left text-[13px] font-medium text-[var(--fg-muted)]"
+          >{secondLabel}</th
+        >
       </tr>
     </thead>
     <tbody>

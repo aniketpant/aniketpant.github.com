@@ -133,23 +133,11 @@ const tools: Tool[] = [
   slug="dev-tooling"
   description="botfiles, droidfiles and dotfiles: the three repositories that rebuild my machine, with the intent behind each and what it does now."
 >
-  <div class="animate-fade-in">
+  <div>
     <header class="relative pt-16 md:pt-24 pb-10 md:pb-12 overflow-hidden">
-      <div
-        class="deco-blob bg-[var(--color-brand)] w-[400px] h-[400px] -top-32 -right-32 opacity-[0.08]"
-        aria-hidden="true"
-      >
-      </div>
-
       <div class="mx-auto max-w-3xl px-6 md:px-8 relative">
-        <p
-          class="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--fg-subtle)]"
-        >
-          <span class="text-[var(--color-brand)]">aniketpant</span> / tooling
-        </p>
-
         <h1
-          class="mt-2.5 font-serif text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.04] tracking-tight gradient-text"
+          class="font-serif text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.04] tracking-tight ink"
         >
           Dev tooling
         </h1>
@@ -158,27 +146,26 @@ const tools: Tool[] = [
           The agent, the phone and the shell, each built so it outlasts the
           thing it runs on.
         </p>
-
-        <div class="gradient-line mt-6 w-20" aria-hidden="true"></div>
       </div>
     </header>
 
     <div class="mx-auto max-w-3xl px-6 md:px-8 pb-16 md:pb-24">
       {
-        tools.map((tool, index) => (
+        tools.map((tool) => (
           <section id={tool.id} class="scroll-mt-24">
-            <ProjectSection
-              n={String(index + 1).padStart(2, '0')}
-              title={tool.id}
-            />
+            <ProjectSection title={tool.id} />
 
             <dl class="mt-3 mb-0 border-t border-[var(--border)]">
               <div class="flex flex-col sm:flex-row gap-1 sm:gap-4 py-2.5 border-b border-[var(--border)]">
-                <dt class="eyebrow sm:basis-14 shrink-0 pt-1 m-0">Intent</dt>
+                <dt class="text-sm font-medium text-[var(--fg-muted)] sm:basis-14 shrink-0 pt-1 m-0">
+                  Intent
+                </dt>
                 <dd class="m-0 text-[15px] text-[var(--fg)]">{tool.intent}</dd>
               </div>
               <div class="flex flex-col sm:flex-row gap-1 sm:gap-4 py-2.5 border-b border-[var(--border)]">
-                <dt class="eyebrow sm:basis-14 shrink-0 pt-1 m-0">Now</dt>
+                <dt class="text-sm font-medium text-[var(--fg-muted)] sm:basis-14 shrink-0 pt-1 m-0">
+                  Now
+                </dt>
                 <dd class="m-0 text-[15px] text-[var(--fg-muted)]">
                   {tool.now}
                 </dd>
@@ -209,12 +196,6 @@ const tools: Tool[] = [
           </section>
         ))
       }
-
-      <p
-        class="mt-9 pt-4 border-t border-[var(--border)] text-[12.5px] text-[var(--fg-subtle)]"
-      >
-        The repositories are private; each section is its public summary.
-      </p>
     </div>
   </div>
 </BaseLayout>

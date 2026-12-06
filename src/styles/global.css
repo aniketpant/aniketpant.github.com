@@ -1,11 +1,11 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @font-face {
-  font-family: "Allo";
-  src: url("/fonts/AlloVariable.woff2") format("woff2");
+  font-family: 'Allo';
+  src: url('/fonts/AlloVariable.woff2') format('woff2');
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -15,24 +15,24 @@
    drawn letterforms. Three weights are enough: 400 for prose, 600 for
    emphasis, 700 for display. They load only on a page that uses them. */
 @font-face {
-  font-family: "Allo";
-  src: url("/fonts/Allo-Oblique.woff2") format("woff2");
+  font-family: 'Allo';
+  src: url('/fonts/Allo-Oblique.woff2') format('woff2');
   font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Allo";
-  src: url("/fonts/Allo-SemiBoldOblique.woff2") format("woff2");
+  font-family: 'Allo';
+  src: url('/fonts/Allo-SemiBoldOblique.woff2') format('woff2');
   font-weight: 600;
   font-style: italic;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Allo";
-  src: url("/fonts/Allo-BoldOblique.woff2") format("woff2");
+  font-family: 'Allo';
+  src: url('/fonts/Allo-BoldOblique.woff2') format('woff2');
   font-weight: 700;
   font-style: italic;
   font-display: swap;
@@ -52,9 +52,11 @@
   --color-tertiary-hover: #047857;
   --color-tertiary-subtle: #ecfdf5;
 
-  --font-sans: "Allo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: "Allo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+  --font-sans:
+    'Allo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif:
+    'Allo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
 
   /* Type scale (1.25) */
   --text-xs: 0.8rem;
@@ -65,26 +67,7 @@
   --text-2xl: 1.953125rem;
   --text-3xl: 2.4414rem;
 
-  --animate-fade-in: fadeIn 0.6s ease-out both;
-  --animate-fade-in-up: fadeInUp 0.5s ease-out both;
-  --animate-fade-in-color: grayscaleToColor 500ms ease-in-out 1;
-
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes grayscaleToColor {
-  0% { filter: grayscale(100%); }
-  100% { filter: grayscale(0%); }
 }
 
 /* Smooth scrolling */
@@ -94,8 +77,12 @@ html {
 
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -198,18 +185,20 @@ html {
 
 /* An explicit choice from the theme toggle pins `color-scheme`, which in turn
    pins every `light-dark()` token above. */
-:root[data-theme="light"] {
+:root[data-theme='light'] {
   color-scheme: light;
 }
 
-:root[data-theme="dark"] {
+:root[data-theme='dark'] {
   color-scheme: dark;
 }
 
 body {
   background-color: var(--bg);
   color: var(--fg);
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
   /* Normalise the fallback font's x-height to the web font so the swap does
      not shift layout or change apparent text size. */
   font-size-adjust: from-font;
@@ -276,11 +265,11 @@ main:focus {
   display: none;
 }
 
-:root[data-theme="dark"] .theme-sun {
+:root[data-theme='dark'] .theme-sun {
   display: block;
 }
 
-:root:not([data-theme="dark"]) .theme-moon {
+:root:not([data-theme='dark']) .theme-moon {
   display: block;
 }
 
@@ -290,12 +279,12 @@ main:focus {
 
 /* Light on dark reads thinner than dark on light, so the dark theme gets a
    little more weight and the two themes look like the same typeface. */
-:root[data-theme="dark"] body {
+:root[data-theme='dark'] body {
   font-weight: 450;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) body {
+  :root:not([data-theme='light']) body {
     font-weight: 450;
   }
 }
@@ -320,17 +309,23 @@ main:focus {
    Chromium-only, so everywhere else the name simply keeps its weight. */
 @keyframes hero-weight {
   from {
-    font-variation-settings: 'opsz' 32, 'wght' 720;
+    font-variation-settings:
+      'opsz' 32,
+      'wght' 720;
   }
   to {
-    font-variation-settings: 'opsz' 32, 'wght' 470;
+    font-variation-settings:
+      'opsz' 32,
+      'wght' 470;
   }
 }
 
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
     .hero-weight {
-      font-variation-settings: 'opsz' 32, 'wght' 720;
+      font-variation-settings:
+        'opsz' 32,
+        'wght' 720;
       animation: hero-weight linear both;
       animation-timeline: scroll(root block);
       animation-range: 0 45vh;
@@ -354,7 +349,10 @@ main:focus {
 
 .font-serif {
   font-kerning: normal;
-  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  font-feature-settings:
+    'kern' 1,
+    'liga' 1,
+    'calt' 1;
   text-rendering: optimizeLegibility;
 }
 
@@ -449,17 +447,6 @@ main:focus {
   color: var(--fg-subtle);
 }
 
-/* Labels: one small mono voice for every section marker on the site. */
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  line-height: 1.2;
-  text-transform: uppercase;
-  color: var(--fg-subtle);
-}
-
 /* Meta rows (dates, reading time, tags) keep their columns aligned. */
 .meta {
   font-size: 0.875rem;
@@ -481,8 +468,14 @@ main:focus {
   text-decoration: underline;
   text-decoration-thickness: 0.06em;
   text-underline-offset: 0.18em;
-  text-decoration-color: color-mix(in srgb, var(--color-brand) 45%, transparent);
-  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+  text-decoration-color: color-mix(
+    in srgb,
+    var(--color-brand) 45%,
+    transparent
+  );
+  transition:
+    color 0.2s ease,
+    text-decoration-color 0.2s ease;
 }
 
 .prose a:hover {
@@ -524,7 +517,7 @@ main:focus {
   border-radius: 5px;
   font-size: 0.88em;
   font-family: var(--font-mono);
-  font-feature-settings: "liga" 0;
+  font-feature-settings: 'liga' 0;
 }
 
 .prose pre {
@@ -589,110 +582,23 @@ button:focus-visible {
   height: auto;
 }
 
-/* Animate fadeInColor */
-.animate-fadeInColor {
-  animation: grayscaleToColor 500ms ease-in-out 1;
-}
-
-/* Stagger animation delays */
-.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
-.stagger-children > *:nth-child(2) { animation-delay: 60ms; }
-.stagger-children > *:nth-child(3) { animation-delay: 120ms; }
-.stagger-children > *:nth-child(4) { animation-delay: 180ms; }
-.stagger-children > *:nth-child(5) { animation-delay: 240ms; }
-.stagger-children > *:nth-child(6) { animation-delay: 300ms; }
-.stagger-children > *:nth-child(7) { animation-delay: 360ms; }
-.stagger-children > *:nth-child(8) { animation-delay: 420ms; }
-.stagger-children > *:nth-child(9) { animation-delay: 480ms; }
-.stagger-children > *:nth-child(10) { animation-delay: 540ms; }
-
-/* Gradient utilities */
-/* Headings carry one solid ink colour. The accent colours stay in the rules,
-   the dithered artwork and the links, where they read as punctuation rather
-   than a rainbow running through the type. */
-.gradient-text {
+/* Solid ink colours for headings. The accent colours stay in the rules,
+   the dithered artwork and the links, where they read as punctuation
+   rather than decoration running through the type. */
+.ink {
   color: var(--fg);
 }
 
-.gradient-text-subtle {
+.ink-brand {
   color: var(--color-brand);
 }
 
-.gradient-text-secondary {
+.ink-muted {
   color: var(--fg-muted);
 }
 
-.gradient-text-tertiary {
+.ink-tertiary {
   color: var(--color-tertiary);
-}
-
-.gradient-border {
-  position: relative;
-}
-
-.gradient-border::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 2px;
-  background: linear-gradient(135deg, var(--color-brand), var(--color-secondary), var(--color-tertiary));
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-}
-
-.gradient-bg-subtle {
-  background: linear-gradient(135deg, var(--color-brand-subtle) 0%, var(--color-secondary-subtle) 50%, var(--color-tertiary-subtle) 100%);
-}
-
-.gradient-line {
-  height: 2px;
-  background: linear-gradient(90deg, var(--color-brand) 0%, var(--color-secondary) 50%, var(--color-tertiary) 100%);
-  border-radius: 1px;
-}
-
-.gradient-line-vertical {
-  width: 3px;
-  background: linear-gradient(180deg, var(--color-brand) 0%, var(--color-secondary) 50%, var(--color-tertiary) 100%);
-  border-radius: 1px;
-}
-
-/* Decorative elements */
-.deco-blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.12;
-  pointer-events: none;
-}
-
-/* Full-viewport colour wash behind an article. Fixed so the tint stays put
-   while the page scrolls, and masked away before the footer. Sits at a
-   negative z-index so the page background and the text both stay on top. */
-.deco-wash {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(
-      72% 58% at 92% -6%,
-      color-mix(in srgb, var(--deco, var(--color-brand)) 20%, transparent) 0%,
-      transparent 66%
-    ),
-    radial-gradient(
-      60% 48% at 2% 58%,
-      color-mix(in srgb, var(--deco, var(--color-brand)) 9%, transparent) 0%,
-      transparent 72%
-    );
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 58%, transparent 96%);
-  mask-image: linear-gradient(180deg, #000 0%, #000 58%, transparent 96%);
-}
-
-[data-theme="dark"] .deco-wash {
-  opacity: 0.9;
 }
 
 /* Dithered hero backdrop — fine speckled wash, faded toward the content */
@@ -703,11 +609,23 @@ button:focus-visible {
   height: 100%;
   opacity: 0.85;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(180deg, black 0%, black 58%, rgba(0, 0, 0, 0.55) 82%, transparent 100%);
-  mask-image: linear-gradient(180deg, black 0%, black 58%, rgba(0, 0, 0, 0.55) 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    black 0%,
+    black 58%,
+    rgba(0, 0, 0, 0.55) 82%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    black 0%,
+    black 58%,
+    rgba(0, 0, 0, 0.55) 82%,
+    transparent 100%
+  );
 }
 
-[data-theme="dark"] .deco-dither {
+[data-theme='dark'] .deco-dither {
   opacity: 0.8;
 }
 
@@ -716,11 +634,11 @@ button:focus-visible {
   display: none;
 }
 
-[data-theme="dark"] .fingerprint-dither {
+[data-theme='dark'] .fingerprint-dither {
   display: none;
 }
 
-[data-theme="dark"] .fingerprint-dither-dark {
+[data-theme='dark'] .fingerprint-dither-dark {
   display: block;
 }
 
@@ -736,12 +654,24 @@ button:focus-visible {
 }
 
 /* Fingerprint palette classes (fills follow the active theme) */
-.d-bg { fill: var(--bg); }
-.d-fg { fill: var(--fg); }
-.d-muted { fill: var(--fg-muted); }
-.d-brand { fill: var(--color-brand); }
-.d-secondary { fill: var(--color-secondary); }
-.d-tertiary { fill: var(--color-tertiary); }
+.d-bg {
+  fill: var(--bg);
+}
+.d-fg {
+  fill: var(--fg);
+}
+.d-muted {
+  fill: var(--fg-muted);
+}
+.d-brand {
+  fill: var(--color-brand);
+}
+.d-secondary {
+  fill: var(--color-secondary);
+}
+.d-tertiary {
+  fill: var(--color-tertiary);
+}
 
 /* Long archive indexes: skip layout and paint for year blocks that start
    below the fold. `contain-intrinsic-size` reserves space until the browser
@@ -761,13 +691,21 @@ button:focus-visible {
 }
 
 @keyframes fadeOut {
-  from { opacity: 1; }
-  to { opacity: 0; }
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 :focus-visible {
@@ -776,6 +714,6 @@ button:focus-visible {
   border-radius: 4px;
 }
 
-:root[data-theme="dark"] {
+:root[data-theme='dark'] {
   --astro-code-background: #140c30;
 }
