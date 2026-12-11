@@ -8,6 +8,8 @@ tags:
   - CSS
   - CSS3
   - Pure CSS Sound Bars
+demos:
+  - pure-css-soundbars
 ---
 
 Keep thinking and you will surely find a new way to have fun with CSS.

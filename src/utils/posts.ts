@@ -18,6 +18,7 @@ export interface ProcessedPost {
   relativeTime: string;
   excerpt: string;
   readingTime: string;
+  demos: string[];
 }
 
 export function parsePostDate(entry: CollectionEntry<'posts'>): {
@@ -129,6 +130,11 @@ export function processPost(entry: CollectionEntry<'posts'>): ProcessedPost {
 
   const readingTime = getReadingTime(entry.body);
 
+  const rawDemos = (entry.data as { demos?: unknown }).demos;
+  const demos = Array.isArray(rawDemos)
+    ? rawDemos.filter((d): d is string => typeof d === 'string')
+    : [];
+
   return {
     id: entry.id,
     entry,
@@ -147,6 +153,7 @@ export function processPost(entry: CollectionEntry<'posts'>): ProcessedPost {
     relativeTime,
     excerpt,
     readingTime,
+    demos,
   };
 }
 

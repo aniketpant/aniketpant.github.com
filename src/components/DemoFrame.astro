@@ -1,0 +1,101 @@
+---
+import { getDemo } from '../utils/demos';
+
+interface Props {
+  id: string;
+  title: string;
+  height?: number;
+  caption?: string;
+}
+
+const { id, title, height = 280, caption } = Astro.props;
+const html = getDemo(id);
+
+if (!html) {
+  console.warn(
+    `[DemoFrame] no demo file for id "${id}" (looked in src/demos/*.html)`,
+  );
+}
+---
+
+{
+  html && (
+    <figure class="my-6">
+      <div class="overflow-hidden rounded-[10px] border border-[var(--border)] bg-[var(--surface)]">
+        <iframe
+          srcDoc={html}
+          sandbox="allow-scripts allow-popups allow-forms"
+          loading="lazy"
+          title={title}
+          style={`height:${height ?? 280}px`}
+          class="demo-frame"
+        />
+      </div>
+      <details class="demo-code">
+        <summary>View code</summary>
+        <pre><code>{html}</code></pre>
+      </details>
+      {caption && <figcaption class="meta mt-3 max-w-[62ch]">{caption}</figcaption>}
+    </figure>
+  )
+}
+
+<style>
+  /* The panel gives the frame its border and radius (overflow hidden clips
+     the corners); the iframe itself is borderless and fills the panel. */
+  .demo-frame {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: inherit;
+    background: var(--surface);
+  }
+
+  .demo-code {
+    margin-top: 0.75rem;
+  }
+
+  .demo-code summary {
+    cursor: pointer;
+    display: inline-block;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--fg-subtle);
+    text-decoration: underline;
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.18em;
+    text-decoration-color: color-mix(
+      in srgb,
+      var(--color-brand) 45%,
+      transparent
+    );
+  }
+
+  .demo-code summary:hover {
+    color: var(--color-brand);
+  }
+
+  /* Same look as `.prose pre` in global.css (copied here so this component
+     stays out of that file): secondary background, hairline border, roomy
+     padding. No JavaScript needed: <details> toggles natively. */
+  .demo-code pre {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.15rem 1.25rem;
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.65;
+    tab-size: 2;
+    overflow-x: auto;
+    max-width: 100%;
+  }
+
+  .demo-code pre code {
+    background-color: transparent;
+    padding: 0;
+    font-family: var(--font-mono);
+    font-size: inherit;
+    color: var(--fg);
+  }
+</style>

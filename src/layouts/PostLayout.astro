@@ -1,6 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import ArticleShell from '../components/ArticleShell.astro';
+import DemoFrame from '../components/DemoFrame.astro';
 import PostFingerprint from '../components/PostFingerprint.astro';
 import { fingerprintRowSeeds } from '../utils/dither';
 import type { ProcessedPost } from '../utils/posts';
@@ -68,6 +69,14 @@ const MARK_SIZE = {
         }
       </div>
 
+      {(post.demos ?? []).map((id) => (
+        <DemoFrame
+          id={id}
+          title={`Live demo from “${post.title}”`}
+          height={340}
+          caption="This demo runs the post's snippet with today's @keyframes instead of the original vendor-prefixed ones."
+        />
+      ))}
       <slot />
     </ArticleShell>
   </article>
