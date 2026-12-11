@@ -7,6 +7,8 @@ category: essay
 tags:
   - Animation
   - CSS3
+demos:
+  - a-nav-bar-concept
 ---
 
 I guess I saw this thing somewhere before but finally I am bringing it to life.
@@ -35,12 +37,14 @@ And then we will create the basic look of the nav element.
 
 ```css
 /* Importing the font family */
-@import url(http://fonts.googleapis.com/css?family=Squada+One);
+@import url(https://fonts.googleapis.com/css?family=Squada+One&display=swap);
 
 /* The Nav Element */
 nav {
   display: block;
-  margin: 20px 0;
+  width: 100%;
+  max-width: 560px;
+  margin: 0;
   background: #d23515;
   box-shadow: inset 0 0 0 2px #b32d12;
   border-top: 20px solid #c33113;
@@ -53,8 +57,10 @@ Then we will put together the styling for the list of links.
 ```css
 /* Styling the list of links */
 .nav {
-  margin: 0.333em 2em;
+  margin: 0.333em 1em;
   padding: 0;
+  list-style: none;
+  text-align: center;
 }
 
 /* The li element which contains the links */
@@ -73,10 +79,10 @@ And now it's time to style the links.
   text-decoration: none;
   text-transform: uppercase;
   font-family: 'Squada One', sans-serif;
-  font-size: 2em;
+  font-size: 1.4em;
   color: #fff;
   background: #e94220;
-  padding: 1em;
+  padding: 0.7em;
   box-shadow: 1px 1px 1px #b32d12;
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5), 0 -1px 0 rgba(255, 255, 255, 0.5);
   transition: all 100ms linear; /* Transitions set for each state */
@@ -100,7 +106,7 @@ And now we are going to put in the finish touches with the most important part. 
 The keyframes look like this.
 
 ```css
-@-keyframes flicker {
+@keyframes flicker {
   0% {
     background: #e94220;
   }

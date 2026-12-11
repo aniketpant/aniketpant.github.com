@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Nav Bar Concept</title>
+<style>
+  /* Repaired: https import (http is blocked as mixed content in the frame). */
+  @import url(https://fonts.googleapis.com/css?family=Squada+One&display=swap);
+
+  :root {
+    color-scheme: light dark;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  /* Transparent stage: the embedding panel shows through. */
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    padding: 16px;
+  }
+
+  /* The Nav Element */
+  /* Repaired: compact type and padding so four links fit 600px and a 390px
+     phone (the author's 2em links overflow both). Colours unchanged. */
+  nav {
+    display: block;
+    width: 100%;
+    max-width: 560px;
+    margin: 0;
+    background: #d23515;
+    box-shadow: inset 0 0 0 2px #b32d12;
+    border-top: 20px solid #c33113;
+    border-bottom: 20px solid #c33113;
+  }
+
+  /* Styling the list of links */
+  .nav {
+    margin: 0.333em 1em;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+  }
+
+  /* The li element which contains the links */
+  .nav li {
+    display: inline-block;
+    transform: skew(-10deg);
+  }
+
+  /* This is how the link will be done */
+  .nav a {
+    display: block;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-family: 'Squada One', sans-serif;
+    font-size: 1.4em;
+    color: #fff;
+    background: #e94220;
+    padding: 0.7em;
+    box-shadow: 1px 1px 1px #b32d12;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5), 0 -1px 0 rgba(255, 255, 255, 0.5);
+    transition: all 100ms linear; /* Transitions set for each state */
+  }
+
+  /* So, let's change it on hover */
+  .nav a:hover {
+    background: #b32d12;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5), 0 -1px 0 rgba(255, 255, 255, 0.5);
+  }
+
+  /* And here's how it will look on clicking */
+  .nav a:active {
+    background: #222;
+    transition: all 250ms linear; /* Increased the duration */
+  }
+
+  /* Repaired: the post prints "@-keyframes" (invalid); one unprefixed set. */
+  @keyframes flicker {
+    0% {
+      background: #e94220;
+    }
+    50% {
+      background: #b32d12;
+    }
+    100% {
+      background: #b32d12;
+    }
+  }
+
+  /* Animation queued in */
+  .nav li a {
+    animation: flicker 1 500ms linear;
+  }
+
+  /* A little delay for the first link */
+  .nav li:nth-of-type(n) a {
+    animation-delay: 500ms;
+  }
+
+  /* A little more for the second one */
+  .nav li:nth-of-type(2n) a {
+    animation-delay: 1000ms;
+  }
+
+  /* Some more coming in for the third link */
+  .nav li:nth-of-type(3n) a {
+    animation-delay: 1500ms;
+  }
+
+  /* And the last one comes last */
+  .nav li:nth-of-type(4n) a {
+    animation-delay: 2000ms;
+  }
+
+  /* Frame-only: smaller type on narrow widths so four links fit a 390px
+     phone. Not part of the printed snippet. */
+  @media (max-width: 480px) {
+    nav {
+      border-top-width: 12px;
+      border-bottom-width: 12px;
+    }
+
+    .nav {
+      margin: 0.333em 0.5em;
+    }
+
+    .nav a {
+      font-size: 0.95em;
+      padding: 0.6em;
+    }
+  }
+
+  /* The bright reds glare on a dark panel, so deepen them there. */
+  @media (prefers-color-scheme: dark) {
+    nav {
+      background: #a82a11;
+      box-shadow: inset 0 0 0 2px #8f2410;
+      border-top-color: #9c2810;
+      border-bottom-color: #9c2810;
+    }
+
+    .nav a {
+      background: #c93a1c;
+      box-shadow: 1px 1px 1px rgb(0 0 0 / 0.5);
+    }
+
+    .nav a:hover {
+      background: #8f2410;
+    }
+
+    .nav a:active {
+      background: #111;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+<!-- The nav element starts here -->
+<nav>
+  <!-- This list of links begin here -->
+  <ul class='nav'>
+    <li><a href='#'>Link 1</a></li>
+    <li><a href='#'>Link 2</a></li>
+    <li><a href='#'>Link 3</a></li>
+    <li><a href='#'>Link 4</a></li>
+  </ul>
+  <!-- List of links end here -->
+</nav>
+<!-- End of the nav element -->
+</body>
+</html>

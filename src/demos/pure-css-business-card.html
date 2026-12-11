@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pure CSS Business Card</title>
+<style>
+  /* Repaired: https imports (http is blocked as mixed content in the frame). */
+  @import url(https://fonts.googleapis.com/css?family=Monoton&display=swap);
+  @import url(https://fonts.googleapis.com/css?family=Kreon:400,700&display=swap);
+
+  :root {
+    color-scheme: light dark;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  /* Transparent stage: the embedding panel shows through. */
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    padding: 16px;
+  }
+
+  /*-- The Card --*/
+  /* Repaired: vendor-prefixed border-radius/transform duplicates removed;
+     compact 440x260 size so the card fits the 340px frame (the author's
+     500x300 overflows it and a 390px phone). Colours and layout unchanged. */
+  .business-card {
+    margin: 0 auto;
+    position: relative;
+    width: 440px;
+    max-width: 100%;
+    height: 260px;
+    background: #488CC7;
+    box-shadow: 0 0 10px #999;
+    overflow: hidden;
+    border-radius: 10px;
+  }
+
+  .business-card .background-stripes {
+    position: relative;
+    background: #fff;
+  }
+
+  .business-card .background-stripes .stripe {
+    position: absolute;
+    transform: rotate(-45deg);
+    transform-origin: 100% 100%;
+    box-shadow: 0 0 2px #999;
+  }
+
+  .business-card .background-stripes .stripe-1 {
+    width: 250px;
+    height: 40px;
+    left: -100px;
+    top: -60px;
+    background: #eee;
+  }
+
+  .business-card header {
+    text-align: center;
+    position: relative;
+    font-size: 2.2em;
+    z-index: 999;
+    font-family: 'Monoton', cursive;
+    color: #222;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.25), 0 -1px 0 rgba(0,0,0,0.25);
+    margin: 14px 0 0;
+  }
+
+  .business-card footer {
+    text-align: center;
+    position: relative;
+    bottom: -18px;
+    font-family: 'Kreon', serif;
+    letter-spacing: 1px;
+  }
+
+  .business-card footer span.contact-title {
+    background: rgba(255,255,255,0.5);
+    margin-top: 20px;
+    box-shadow: 0 0 2px #ccc, inset 0 0 0px #aaa;
+    padding: 5px;
+  }
+
+  .business-card footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0;
+    font-size: 0.9em;
+    color: #111;
+  }
+
+  .business-card footer ul li {
+    text-shadow: 0 1px 0 rgba(255,255,255,0.25), 0 -1px 0 rgba(0,0,0,0.25);
+    margin: 2px 0;
+  }
+
+  /* Frame-only: smaller card and type on narrow widths so nothing overflows
+     a 390px phone. Not part of the printed snippet. */
+  @media (max-width: 480px) {
+    .business-card {
+      height: 230px;
+    }
+
+    .business-card header {
+      font-size: 1.5em;
+    }
+
+    .business-card footer {
+      bottom: -10px;
+      font-size: 0.85em;
+    }
+  }
+
+  /* The grey glow and white pill glare on a dark panel, so soften them. */
+  @media (prefers-color-scheme: dark) {
+    .business-card {
+      box-shadow: 0 0 12px rgb(0 0 0 / 0.6);
+    }
+
+    .business-card footer span.contact-title {
+      background: rgb(255 255 255 / 0.35);
+      box-shadow: 0 0 2px rgb(0 0 0 / 0.4);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="business-card">
+  <header>
+    ☆
+    › Your Name ‹
+  </header>
+  <footer>
+    <span class="contact-title">
+      Contact Me
+    </span>
+    <ul>
+      <li>Say hi at hello@your-domain.com</li>
+      <li>your-domain.com</li>
+      <li>(+91) 987-654-3210</li>
+    </ul>
+  </footer>
+</div>
+</body>
+</html>

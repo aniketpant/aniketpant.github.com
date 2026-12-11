@@ -7,6 +7,8 @@ category: note
 tags:
   - Demo
   - Pricing Tables
+demos:
+  - simple-pricing-table
 ---
 
 Yesterday I was browsing through [Design Curate](http://designcurate.com) and I found [this](http://designcurate.com/resource/pricing-tables).
@@ -70,29 +72,30 @@ The markup is like this.
 ## CSS
 
 ```css
-@import url(http://fonts.googleapis.com/css?family=Rokkitt:400,700);
-@import url(http://fonts.googleapis.com/css?family=Droid+Sans:400,700);
-
-body {
-  min-height: 100%;
-  background-color: rgba(255, 255, 255, 0.75);
-  background-image: repeating-linear-gradient(135deg, transparent, transparent 5px, rgba(0, 0, 0, 0.25) 5px, rgba(0, 0, 0, 0.25) 10px);
-}
+@import url(https://fonts.googleapis.com/css?family=Rokkitt:400,700&display=swap);
+@import url(https://fonts.googleapis.com/css?family=Droid+Sans:400,700&display=swap);
 
 ul.pricing-table {
-  width: 800px;
-  margin: 50px auto;
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
 }
 
 ul.pricing-table li.plan {
+  flex: 1 1 0;
+  min-width: 0;
   box-shadow: 0 0 10px #999;
   transition: all 250ms linear;
   border-radius: 10px 10px 0 0;
-  width: 33%;
-  float: left;
+  overflow: hidden;
 }
 
-ul.pricing-table li.plan:nth-of-type(2n) { transform: scale(1.1) }
+ul.pricing-table li.plan:nth-of-type(2n) { transform: scale(1.05) }
 
 ul.pricing-table li.plan:nth-of-type(2n) h1:after {
   background: #9EB550;
@@ -111,7 +114,8 @@ ul.pricing-table li.plan div.content {
   background: #fff;
   font-family: 'Droid Sans', sans-serif;
   color: #222;
-  padding: 10px 20px;
+  padding: 8px 10px;
+  font-size: 0.78rem;
 }
 
 ul.pricing-table li.plan div.content ul.features {
@@ -121,7 +125,7 @@ ul.pricing-table li.plan div.content ul.features {
 }
 
 ul.pricing-table li.plan div.content ul.features li {
-  margin: 5px 0;
+  margin: 4px 0;
   padding: 0;
 }
 
@@ -129,6 +133,7 @@ ul.pricing-table li.plan div.content p.footnote {
   text-align: center;
   color: #999;
   font-size: 0.75em;
+  margin: 4px 0;
 }
 
 ul.pricing-table li.plan div.content a.button {
@@ -142,11 +147,12 @@ ul.pricing-table li.plan div.content a.button {
   text-transform: uppercase;
   letter-spacing: 1px;
   text-decoration: none;
-  width: 100px;
+  max-width: 110px;
   color: #fff;
-  margin: 20px auto;
+  margin: 10px auto;
   display: block;
   padding: 5px 10px;
+  font-size: 0.85em;
 }
 
 ul.pricing-table li.plan div.content a.button:hover { background: linear-gradient(90deg, #A0CC53, #A0B853) }
@@ -154,7 +160,8 @@ ul.pricing-table li.plan div.content a.button:hover { background: linear-gradien
 ul.pricing-table li.plan div.content p.price {
   text-align: center;
   font-weight: 700;
-  font-size: 3em;
+  font-size: 1.8em;
+  margin: 6px 0 0;
 }
 
 ul.pricing-table li.plan div.content p.price:before {
@@ -170,6 +177,7 @@ ul.pricing-table li.plan div.content strong { font-weight: 700 }
 ul.pricing-table li.plan div.content hr { color: #eee }
 
 ul.pricing-table li.plan h1 {
+  position: relative;
   text-align: center;
   background: #222;
   font-family: 'Rokkitt', serif;
@@ -178,6 +186,7 @@ ul.pricing-table li.plan h1 {
   border-radius: 10px 10px 0 0;
   color: #fff;
   padding: 10px 0;
-  font-size: 1.25rem;
+  font-size: 1rem;
+  margin: 0;
 }
 ```

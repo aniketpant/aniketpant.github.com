@@ -8,6 +8,8 @@ tags:
   - business card
   - CSS
   - pure
+demos:
+  - pure-css-business-card
 ---
 
 I remember it was 2-3 days back when I was talking to a friend, and he was making this design for his theme on tumblr.
@@ -43,19 +45,18 @@ And here is the simple CSS.
 
 ```css
 /*-- The Card --*/
-@import url(http://fonts.googleapis.com/css?family=Monoton);
-@import url(http://fonts.googleapis.com/css?family=Kreon:400,700);
+@import url(https://fonts.googleapis.com/css?family=Monoton&display=swap);
+@import url(https://fonts.googleapis.com/css?family=Kreon:400,700&display=swap);
 
 .business-card {
   margin: 0 auto;
   position: relative;
-  width: 500px;
-  height: 300px;
+  width: 440px;
+  max-width: 100%;
+  height: 260px;
   background: #488CC7;
   box-shadow: 0 0 10px #999;
   overflow: hidden;
-  -webkit-border-radius: 10px;
-  -moz-border-radius: 10px;
   border-radius: 10px;
 }
 
@@ -66,15 +67,7 @@ And here is the simple CSS.
 
 .business-card .background-stripes .stripe {
   position: absolute;
-  -webkit-transform: rotate(-45deg);
-  -moz-transform: rotate(-45deg);
-  -o-transform: rotate(-45deg);
-  -ms-transform: rotate(-45deg);
   transform: rotate(-45deg);
-  -webkit-transform-origin: 100% 100%;
-  -moz-transform-origin: 100% 100%;
-  -o-transform-origin: 100% 100%;
-  -ms-transform-origin: 100% 100%;
   transform-origin: 100% 100%;
   box-shadow: 0 0 2px #999;
 }
@@ -90,18 +83,19 @@ And here is the simple CSS.
 .business-card header {
   text-align: center;
   position: relative;
-  font-size: 3em;
+  font-size: 2.2em;
   z-index: 999;
-  font-family: 'Monoton';
+  font-family: 'Monoton', cursive;
   color: #222;
   text-shadow: 0 1px 0 rgba(255,255,255,0.25), 0 -1px 0 rgba(0,0,0,0.25);
+  margin: 14px 0 0;
 }
 
 .business-card footer {
   text-align: center;
   position: relative;
-  bottom: -35px;
-  font-family: 'Kreon';
+  bottom: -18px;
+  font-family: 'Kreon', serif;
   letter-spacing: 1px;
 }
 
@@ -115,9 +109,13 @@ And here is the simple CSS.
 .business-card footer ul {
   list-style: none;
   padding: 0;
+  margin: 12px 0 0;
+  font-size: 0.9em;
+  color: #111;
 }
 
 .business-card footer ul li {
   text-shadow: 0 1px 0 rgba(255,255,255,0.25), 0 -1px 0 rgba(0,0,0,0.25);
+  margin: 2px 0;
 }
 ```

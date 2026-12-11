@@ -4,109 +4,96 @@ title: Pure CSS Accordion
 layout: post
 type: post
 category: note
+demos:
+  - pure-css-accordion
 ---
 This is a simple accordion made by using Pure CSS.
 
 The HTML markup goes like this:
 
 ```html
-<ul>
-  <li>
-    <a href="#">Link#1</a>
-    <span>
-      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ac felis risus, nec fringilla orci. Pellentesque mauris nisi, semper eu vestibulum a, dignissim non justo. Ut vitae metus in elit iaculis ultricies eu ut mi. Nulla sodales tellus ut arcu dapibus ornare.
-    </span>
-  </li>
-  <li>
-    <a href="#">Link#2</a>
-    <span>
-      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ac felis risus, nec fringilla orci. Pellentesque mauris nisi, semper eu vestibulum a, dignissim non justo. Ut vitae metus in elit iaculis ultricies eu ut mi. Nulla sodales tellus ut arcu dapibus ornare.
-    </span>
-  </li>
-  <li>
-    <a href="#">Link#3</a>
-    <span>
-      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ac felis risus, nec fringilla orci. Pellentesque mauris nisi, semper eu vestibulum a, dignissim non justo. Ut vitae metus in elit iaculis ultricies eu ut mi. Nulla sodales tellus ut arcu dapibus ornare.
-    </span>
-  </li>
-  <li>
-    <a href="#">Link#4</a>
-    <span>
-      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ac felis risus, nec fringilla orci. Pellentesque mauris nisi, semper eu vestibulum a, dignissim non justo. Ut vitae metus in elit iaculis ultricies eu ut mi. Nulla sodales tellus ut arcu dapibus ornare.
-    </span>
-  </li>
-</ul>
+<div id="main">
+  <ul class="accordion">
+    <li tabindex="0">
+      <a href="#">Link#1</a>
+      <span class="info">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ac felis risus, nec fringilla orci.
+      </span>
+    </li>
+    <li tabindex="0">
+      <a href="#">Link#2</a>
+      <span class="info">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ac felis risus, nec fringilla orci.
+      </span>
+    </li>
+    <li tabindex="0">
+      <a href="#">Link#3</a>
+      <span class="info">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ac felis risus, nec fringilla orci.
+      </span>
+    </li>
+    <li tabindex="0">
+      <a href="#">Link#4</a>
+      <span class="info">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ac felis risus, nec fringilla orci.
+      </span>
+    </li>
+  </ul>
+</div>
 ```
 
 And the CSS for it is:
 
 ```css
-#main {
-  margin-top: 150px;
-}
-
 .accordion {
+  display: flex;
   margin: auto;
+  padding: 0;
   list-style: none;
-  max-width: 800px;
+  max-width: 560px;
   text-rendering: geometricPrecision;
-  font-family: 'Constantia';
+  font-family: 'Constantia', Georgia, serif;
 }
 
 .accordion li {
-  float: left;
-  padding: 20px;
-  width: 100px;
-  height: 175px;
+  flex: 0 0 auto;
+  padding: 12px;
+  width: 56px;
+  height: 150px;
   max-height: 200px;
   background: #659EC7;
   overflow: hidden;
   box-shadow: inset 0px 0px 10px #ccc, 0px 0px 10px #659EC7;
-  -webkit-transition: all 0.5s ease-in-out;
-  -moz-transition: all 0.5s ease-in-out;
   transition: all 0.5s ease-in-out;
 }
 
-.accordion li:hover {
-  width: 300px;
+.accordion li:hover,
+.accordion li:focus-within {
+  width: 150px;
   background: #488AC7;
   box-shadow: 0px 0px 10px #488AC7;
-  -webkit-transform: scale(1.2);
-  -moz-transform: scale(1.2);
-  transform: scale(1.2);
-  -webkit-transition: all 0.6s ease-in-out;
-  -moz-transition: all 0.6s ease-in-out;
+  transform: scale(1.05);
   transition: all 0.6s ease-in-out;
 }
 
 .accordion li:first-child {
-  -webkit-border-radius: 10px 0px 0px 10px;
-  -moz-border-radius: 10px 0px 0px 10px;
   border-radius: 10px 0px 0px 10px;
 }
 
 .accordion li:last-child {
-  -webkit-border-radius: 0px 10px 10px 0px;
-  -moz-border-radius: 0px 10px 10px 0px;
   border-radius: 0px 10px 10px 0px;
 }
 
-.accordion li:first-child:hover {
-  -webkit-border-radius: 0px;
-  -moz-border-radius: 0px;
+.accordion li:first-child:hover,
+.accordion li:first-child:focus-within {
   border-radius: 0px;
-  -webkit-transform: scale(1.2) rotate(-2deg);
-  -moz-transform: scale(1.2) rotate(-2deg);
-  transform: scale(1.2) rotate(-2deg);
+  transform: scale(1.05) rotate(-2deg);
 }
 
-.accordion li:last-child:hover {
-  -webkit-border-radius: 0px;
-  -moz-border-radius: 0px;
+.accordion li:last-child:hover,
+.accordion li:last-child:focus-within {
   border-radius: 0px;
-  -webkit-transform: scale(1.2) rotate(2deg);
-  -moz-transform: scale(1.2) rotate(2deg);
-  transform: scale(1.2) rotate(2deg);
+  transform: scale(1.05) rotate(2deg);
 }
 
 .accordion li a {
@@ -114,17 +101,20 @@ And the CSS for it is:
   color: #fefefe;
   text-decoration: none;
   text-shadow: 0px 0px 1px #000, 0px 0px 1px #333;
-  font-size: 20px;
+  font-size: 15px;
+  white-space: nowrap;
   cursor: default;
 }
 
 .accordion .info {
   display: none;
   color: #FFF8C6;
-  line-height: 22px;
+  font-size: 12px;
+  line-height: 20px;
 }
 
-.accordion li:hover > .info {
+.accordion li:hover > .info,
+.accordion li:focus-within > .info {
   display: block;
 }
 ```
