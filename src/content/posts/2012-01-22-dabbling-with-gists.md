@@ -7,6 +7,8 @@ category: note
 tags:
   - dabblet
   - patterns
+demos:
+  - dabbling-with-gists
 ---
 
 For the last 3-4 days I have made a couple of gists using dabblet and to my surprise I have learnt a lot of things. Even though the things I have worked on are very basic but have helped me understand a couple of techniques.
@@ -87,7 +89,7 @@ The HTML goes like this.
 And the CSS for it.
 
 ```css
-@import url(http://fonts.googleapis.com/css?family=Open+Sans:400,700);
+@import url(https://fonts.googleapis.com/css?family=Open+Sans:400,700);
 
 a {
   display: block;
@@ -175,16 +177,16 @@ The HTML markup for it.
 And the simple animation.
 
 ```css
-@-moz-keyframes rotate {
+@keyframes rotate {
   0% { transform: rotate(0deg) }
   100% { transform: rotate(360deg) }
 }
 img.chrome {
   width: 10%;
-  -moz-animation: rotate infinite 1s linear;
+  animation: rotate infinite 1s linear;
 }
 img.chrome:hover {
-  -moz-animation: rotate infinite 0.5s linear;
+  animation: rotate infinite 0.5s linear;
 }
 ```
 

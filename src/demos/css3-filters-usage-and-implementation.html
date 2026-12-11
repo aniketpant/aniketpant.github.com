@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS3 Filters: Usage and Implementation</title>
+<style>
+  :root {
+    color-scheme: light dark;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  /* Transparent stage: the embedding panel shows through, so the demo sits
+     well on the light and the dark panel without a second theme. */
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  body {
+    padding: 16px 12px;
+    min-height: 300px;
+    font-family: sans-serif;
+  }
+
+  .hint {
+    margin: 0 0 10px;
+    text-align: center;
+    font-size: 13px;
+    color: #666;
+  }
+
+  /* One horizontal row that scrolls sideways on narrow frames, so all
+     seven filters fit the 340px height at every width. */
+  .gallery {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    padding-bottom: 8px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  figure {
+    margin: 0;
+    flex: 0 0 auto;
+    width: 108px;
+    text-align: center;
+  }
+
+  /* A colourful CSS-only sample (site palette gradients) instead of a
+     remote image, so the demo needs no network. Hovering shows the
+     unfiltered sample for comparison. */
+  .sample {
+    width: 108px;
+    height: 120px;
+    border-radius: 8px;
+    border: 1px solid rgb(0 0 0 / 0.15);
+    background:
+      radial-gradient(circle at 30% 25%, #ffd166 0 18%, transparent 19%),
+      linear-gradient(135deg, #ef476f 0%, #f78c6b 35%, #06d6a0 70%, #118ab2 100%);
+    transition: filter 250ms ease-in-out;
+  }
+
+  figure:hover .sample {
+    filter: none;
+  }
+
+  figcaption {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #444;
+  }
+
+  figcaption code {
+    font-size: 11px;
+  }
+
+  /* The author's seven filter rules, unprefixed: the post's warning that
+     vendor prefixes are required no longer holds. */
+  .f-grayscale { filter: grayscale(100%); }
+  .f-sepia { filter: sepia(100%); }
+  .f-blur { filter: blur(1px); }
+  .f-saturate { filter: saturate(2); }
+  .f-invert { filter: invert(100%); }
+  .f-huerotate { filter: hue-rotate(90deg); }
+  .f-contrast { filter: contrast(50%) brightness(50%); }
+
+  /* Grey hint and captions go too dark on a dark panel. */
+  @media (prefers-color-scheme: dark) {
+    .hint,
+    figcaption {
+      color: #bbb;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+<p class="hint">Hover a panel to compare with the unfiltered sample</p>
+<div class="gallery">
+  <figure>
+    <div class="sample" role="img" aria-label="Unfiltered colourful sample"></div>
+    <figcaption><code>none</code> (original)</figcaption>
+  </figure>
+  <figure>
+    <div class="sample f-grayscale" role="img" aria-label="Sample with grayscale filter"></div>
+    <figcaption><code>grayscale(100%)</code></figcaption>
+  </figure>
+  <figure>
+    <div class="sample f-sepia" role="img" aria-label="Sample with sepia filter"></div>
+    <figcaption><code>sepia(100%)</code></figcaption>
+  </figure>
+  <figure>
+    <div class="sample f-blur" role="img" aria-label="Sample with blur filter"></div>
+    <figcaption><code>blur(1px)</code></figcaption>
+  </figure>
+  <figure>
+    <div class="sample f-saturate" role="img" aria-label="Sample with saturate filter"></div>
+    <figcaption><code>saturate(2)</code></figcaption>
+  </figure>
+  <figure>
+    <div class="sample f-invert" role="img" aria-label="Sample with invert filter"></div>
+    <figcaption><code>invert(100%)</code></figcaption>
+  </figure>
+  <figure>
+    <div class="sample f-huerotate" role="img" aria-label="Sample with hue-rotate filter"></div>
+    <figcaption><code>hue-rotate(90deg)</code></figcaption>
+  </figure>
+  <figure>
+    <div class="sample f-contrast" role="img" aria-label="Sample with contrast and brightness filters"></div>
+    <figcaption><code>contrast(50%) brightness(50%)</code></figcaption>
+  </figure>
+</div>
+</body>
+</html>

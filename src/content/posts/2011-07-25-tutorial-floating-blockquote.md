@@ -4,6 +4,8 @@ title: Tutorial - Floating Blockquote
 layout: post
 type: post
 category: note
+demos:
+  - tutorial-floating-blockquote
 ---
 
 You would have seen this at a number of places. There is a blockquote to one side and the content is flowing around it.
@@ -64,7 +66,8 @@ body {
 }
 
 blockquote {
-  width: 300px;
+  width: 230px;
+  max-width: 55%;
   margin: 0 0.5em 0;
   padding: 0;
   border-top: 5px solid orangered;
@@ -85,20 +88,7 @@ blockquote p {
   line-height: 24px;
 }
 
-::-webkit-selection {
-  background: #fff;
-  color: orangered;
-  text-shadow : none;
-}
-
-/* Firefox */
-::-moz-selection {
-  background: #fff;
-  color: orangered;
-  text-shadow : none;
-}
-
-/* The Rest of em */
+/* One standard rule: the -webkit- and -moz- duplicates are gone. */
 ::selection {
   background: #fff;
   color: orangered;
