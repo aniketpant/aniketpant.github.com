@@ -7,6 +7,8 @@ category: note
 tags:
   - CSS
   - Trick
+demos:
+  - new-css-trick
 ---
 
 This was something I was trying for sometime. Finally it's working.
@@ -21,15 +23,11 @@ This was something I was trying for sometime. Finally it's working.
   background: orangered;
   width: 0%;
   display: block;
-  -webkit-transition: all 0.125s ease-in-out;
-  -moz-transition: all 0.125s ease-in-out;
   transition: all 0.125s ease-in-out;
 }
 
 .shift li:hover {
   width: 100%;
-  -webkit-transition: all 0.25s ease-in-out;
-  -moz-transition: all 0.25s ease-in-out;
   transition: all 0.25s ease-in-out;
 }
 

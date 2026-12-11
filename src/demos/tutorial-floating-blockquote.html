@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutorial: Floating Blockquote</title>
+<style>
+  :root {
+    color-scheme: light dark;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  /* Transparent stage: the embedding panel shows through, so the demo sits
+     well on the light and the dark panel without a second theme. */
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  body {
+    margin: 0 auto;
+    padding: 12px 14px;
+    max-width: 640px;
+    min-height: 300px;
+    font-family: sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #222;
+  }
+
+  p {
+    margin: 0 0 0.6em;
+    overflow: hidden;
+  }
+
+  blockquote {
+    /* Narrowed from the author's 300px so the float keeps room for text
+       inside a ~600px frame and inside a 340px frame on a 390px phone. */
+    width: 230px;
+    max-width: 55%;
+    margin: 0 0.75em 0.25em 0;
+    padding: 0;
+    border-top: 5px solid orangered;
+    border-bottom: 5px solid orangered;
+  }
+
+  blockquote:nth-of-type(2n+1) {
+    float: left;
+  }
+
+  blockquote:nth-of-type(2n) {
+    float: right;
+    margin: 0 0 0.25em 0.75em;
+  }
+
+  blockquote p {
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 1.35;
+    overflow: visible;
+  }
+
+  a {
+    color: orangered;
+  }
+
+  /* One standard rule: the -webkit- and -moz- duplicates are gone. */
+  ::selection {
+    background: #fff;
+    color: orangered;
+    text-shadow: none;
+  }
+
+  /* The white selection and dark body text glare on a dark panel. */
+  @media (prefers-color-scheme: dark) {
+    body {
+      color: #e8e8e8;
+    }
+
+    ::selection {
+      background: #333;
+      color: orangered;
+    }
+  }
+</style>
+</head>
+<body>
+<blockquote>
+  <p>This is our blockquote floated to the side with a fixed width</p>
+</blockquote>
+<p>One morning Gregor Samsa woke from troubled dreams and found himself transformed into a horrible vermin. <a href="#">link</a></p>
+<blockquote>
+  <p>A second blockquote floats the other way with :nth-of-type</p>
+</blockquote>
+<p>It showed a lady with a fur hat and fur boa, raising a heavy fur muff towards the viewer.</p>
+</body>
+</html>

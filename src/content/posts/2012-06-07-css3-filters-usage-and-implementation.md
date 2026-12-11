@@ -7,6 +7,8 @@ category: essay
 tags:
   - CSS3
   - Filters
+demos:
+  - css3-filters-usage-and-implementation
 ---
 
 ## Presenting
@@ -20,7 +22,7 @@ Forget about making sprites to put in some effects on images, or adding a maskin
 
 ## The Filters
 
-##### Important: All filters will require vendor prefixes.
+##### Important: these filters once needed vendor prefixes. Today's browsers support them unprefixed, as used below.
 
 ### grayscale(amount)
 

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dabbling with Gists</title>
+<style>
+  /* Repaired to https: the author's http import is blocked as mixed
+     content inside the iframe, so the font never loaded. */
+  @import url(https://fonts.googleapis.com/css?family=Open+Sans:400,700);
+
+  :root {
+    color-scheme: light dark;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  /* Transparent stage: the embedding panel shows through, so the demo sits
+     well on the light and the dark panel without a second theme. */
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  body {
+    padding: 12px;
+    min-height: 300px;
+    font-family: 'Open Sans', sans-serif;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  figure {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  figcaption {
+    font-size: 12px;
+    color: #555;
+  }
+
+  .tile {
+    height: 118px;
+    border-radius: 8px;
+    border: 1px solid rgb(0 0 0 / 0.15);
+  }
+
+  /* Pattern 1: the author's first repeating-linear-gradient attempt. */
+  .pattern-cross {
+    background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,4,80,.5) 10px, rgba(255,4,80,.5) 20px),
+      repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(255,4,80,.5) 10px, rgba(255,4,80,.5) 20px) #000;
+  }
+
+  /* Pattern 2: the author's more intricate orange grid. Values untouched. */
+  .pattern-grid {
+    background-color: #000;
+    background-image: repeating-linear-gradient(90deg, transparent, transparent 50px, rgba(255, 127, 0, 0.25) 50px, rgba(255, 127, 0, 0.25) 56px, transparent 56px, transparent 63px, rgba(255, 127, 0, 0.25) 63px, rgba(255, 127, 0, 0.25) 69px, transparent 69px, transparent 116px, rgba(255, 206, 0, 0.25) 116px, rgba(255, 206, 0, 0.25) 166px),
+      repeating-linear-gradient(0deg, transparent, transparent 50px, rgba(255, 127, 0, 0.25) 50px, rgba(255, 127, 0, 0.25) 56px, transparent 56px, transparent 63px, rgba(255, 127, 0, 0.25) 63px, rgba(255, 127, 0, 0.25) 69px, transparent 69px, transparent 116px, rgba(255, 206, 0, 0.25) 116px, rgba(255, 206, 0, 0.25) 166px),
+      repeating-linear-gradient(-45deg, transparent, transparent 5px, rgba(143, 77, 63, 0.25) 5px, rgba(143, 77, 63, 0.25) 10px),
+      repeating-linear-gradient(45deg, transparent, transparent 5px, rgba(143, 77, 63, 0.25) 5px, rgba(143, 77, 63, 0.25) 10px);
+  }
+
+  /* Menu tile: the author's Smashing-style side menu, shrunk to one
+     section so it fits a tile. */
+  .menu-tile {
+    background: #fff;
+    padding: 8px 10px;
+    overflow: hidden;
+  }
+
+  .menu-tile a {
+    display: block;
+    text-decoration: none;
+  }
+
+  .menu-tile .title {
+    color: #0af;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.25em;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    padding: 2px 4px;
+    transition: all 250ms linear;
+  }
+
+  .menu-tile:hover .title {
+    border-color: rgba(229, 59, 44, 1);
+    color: #222;
+  }
+
+  .menu-tile ul {
+    list-style: none;
+    margin: 4px 0 0;
+    padding: 0;
+  }
+
+  .menu-tile ul a {
+    color: #666;
+    font-size: 13px;
+    padding: 2px 4px;
+    transition: all 250ms ease-in-out;
+  }
+
+  .menu-tile ul a:hover {
+    color: #222;
+    background: rgba(255,255,102,1);
+  }
+
+  /* Spinner tile: the author's Chrome-icon rotation, rebuilt as a CSS-only
+     disc so the demo needs no network image. One unprefixed keyframes set;
+     hovering speeds it up, as in the original. */
+  .spin-tile {
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  @keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  .chrome {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: conic-gradient(#ea4335 0 33%, #fbbc05 33% 58%, #34a853 58% 83%, #4285f4 83% 100%);
+    -webkit-mask: radial-gradient(circle, transparent 34%, #000 36%);
+    mask: radial-gradient(circle, transparent 34%, #000 36%);
+    animation: rotate infinite 1s linear;
+  }
+
+  .spin-tile:hover .chrome {
+    animation-duration: 0.5s;
+  }
+
+  /* Grey captions and menu greys go too dark on a dark panel. */
+  @media (prefers-color-scheme: dark) {
+    figcaption {
+      color: #bbb;
+    }
+
+    .menu-tile,
+    .spin-tile {
+      background: #1c1c1c;
+    }
+
+    .menu-tile:hover .title,
+    .menu-tile ul a:hover {
+      color: #fff;
+    }
+
+    .menu-tile ul a {
+      color: #bbb;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="grid">
+  <figure>
+    <div class="tile pattern-cross" role="img" aria-label="Pink crosshatch background pattern"></div>
+    <figcaption>Crosshatch pattern</figcaption>
+  </figure>
+  <figure>
+    <div class="tile pattern-grid" role="img" aria-label="Orange grid background pattern"></div>
+    <figcaption>Checked grid pattern</figcaption>
+  </figure>
+  <figure>
+    <div class="tile menu-tile">
+      <a href="#" class="title">Title 1</a>
+      <ul>
+        <li><a href="#">Link 1</a></li>
+        <li><a href="#">Link 2</a></li>
+        <li><a href="#">Link 3</a></li>
+      </ul>
+    </div>
+    <figcaption>Smashing-style menu (hover it)</figcaption>
+  </figure>
+  <figure>
+    <div class="tile spin-tile">
+      <div class="chrome" role="img" aria-label="Spinning four-colour disc"></div>
+    </div>
+    <figcaption>Chrome spin (hover to speed up)</figcaption>
+  </figure>
+</div>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New CSS Trick</title>
+<style>
+  :root {
+    color-scheme: light dark;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  /* Transparent stage: the embedding panel shows through, so the demo sits
+     well on the light and the dark panel without a second theme. */
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 300px;
+    padding: 16px;
+    font-family: sans-serif;
+  }
+
+  .hint {
+    margin: 0;
+    font-size: 13px;
+    color: #666;
+  }
+
+  /* The author's original rules, minus the -webkit-/-moz- duplicates:
+     one unprefixed transition is all today's browsers need. */
+  .shift {
+    list-style: none;
+    display: inline-block;
+    margin: 0;
+    padding: 0;
+  }
+
+  .shift li {
+    background: orangered;
+    width: 0%;
+    display: block;
+    transition: all 0.125s ease-in-out;
+  }
+
+  /* :focus-within added beside :hover so keyboard and tap users get the
+     same grow effect; the timing stays the author's. */
+  .shift li:hover,
+  .shift li:focus-within {
+    width: 100%;
+    transition: all 0.25s ease-in-out;
+  }
+
+  .shift li a {
+    text-transform: uppercase;
+    display: block;
+    color: #000;
+    font-size: 1em;
+    margin: 0.5em;
+    padding: 0.5em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  /* Black links and grey hint glare on a dark panel, so lighten them. */
+  @media (prefers-color-scheme: dark) {
+    .shift li a {
+      color: #fff;
+    }
+
+    .hint {
+      color: #aaa;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+<p class="hint">Hover over an item (or tap it, or Tab to it)</p>
+<ul class="shift">
+  <li><a href="#">Hover over me</a></li>
+  <li><a href="#">Hover over me too</a></li>
+</ul>
+</body>
+</html>
