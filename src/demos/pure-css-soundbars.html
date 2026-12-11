@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="demo-height" content="340">
 <title>Pure CSS Soundbars</title>
 <style>
   :root {
@@ -16,17 +17,18 @@
   /* Transparent stage: the embedding panel shows through, so the demo sits
      well on the light and the dark panel without a second theme. */
   html,
-  body {
-    margin: 0;
+  body {    margin: 0;
     padding: 0;
     background: transparent;
+    /* Fill the frame the demo declares, so a short effect is not
+       centred in an invented 300px stage. */
+    height: 100%;
   }
 
   body {
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    min-height: 300px;
     padding: 16px;
   }
 

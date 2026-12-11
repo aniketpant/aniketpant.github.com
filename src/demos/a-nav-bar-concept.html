@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="demo-height" content="230">
 <title>A Nav Bar Concept</title>
 <style>
   /* Repaired: https import (http is blocked as mixed content in the frame).
@@ -19,17 +20,18 @@
 
   /* Transparent stage: the embedding panel shows through. */
   html,
-  body {
-    margin: 0;
+  body {    margin: 0;
     padding: 0;
     background: transparent;
+    /* Fill the frame the demo declares, so a short effect is not
+       centred in an invented 300px stage. */
+    height: 100%;
   }
 
   body {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 300px;
     /* Stage padding: 20px, 14px on narrow screens. Harness only. */
     padding: 20px;
   }

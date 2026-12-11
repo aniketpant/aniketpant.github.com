@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="demo-height" content="340">
 <title>Dabbling with Gists</title>
 <style>
   /* No webfont: the patterns, menu and spin effects do not depend on
@@ -19,16 +20,17 @@
   /* Transparent stage: the embedding panel shows through, so the demo sits
      well on the light and the dark panel without a second theme. */
   html,
-  body {
-    margin: 0;
+  body {    margin: 0;
     padding: 0;
     background: transparent;
+    /* Fill the frame the demo declares, so a short effect is not
+       centred in an invented 300px stage. */
+    height: 100%;
   }
 
   body {
     /* Stage padding: 20px, 14px on narrow screens. Harness only. */
     padding: 20px;
-    min-height: 300px;
     font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   }
 
