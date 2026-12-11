@@ -23,40 +23,54 @@
   }
 
   body {
-    padding: 16px 12px;
+    padding: 20px;
     min-height: 300px;
-    font-family: sans-serif;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   }
 
   .hint {
     margin: 0 0 10px;
     text-align: center;
-    font-size: 13px;
-    color: #666;
+    font-size: 0.81rem;
+    line-height: 1.4;
+    color: #595959;
   }
 
-  /* One horizontal row that scrolls sideways on narrow frames, so all
-     seven filters fit the 340px height at every width. */
-  .gallery {
-    display: flex;
-    gap: 12px;
-    overflow-x: auto;
-    scrollbar-width: thin;
-    padding-bottom: 8px;
+  /* The row scrolls sideways with snap and no visible scrollbar; the fade
+     on the right edge plus the hint show that more samples follow. */
+  .gallery-wrap {
+    position: relative;
     max-width: 640px;
     margin: 0 auto;
   }
 
-  figure {
+  .gallery {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 8px;
+    /* Fade the trailing edge so the row reads as continuing. */
+    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+  }
+
+  .gallery::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gallery figure {
     margin: 0;
     flex: 0 0 auto;
     width: 108px;
-    text-align: center;
+    scroll-snap-align: start;
   }
 
   /* A colourful CSS-only sample (site palette gradients) instead of a
-     remote image, so the demo needs no network. Hovering shows the
-     unfiltered sample for comparison. */
+     remote image, so the demo needs no network. Hover, keyboard focus or
+     touch press shows the unfiltered sample for comparison. */
   .sample {
     width: 108px;
     height: 120px;
@@ -68,18 +82,22 @@
     transition: filter 250ms ease-in-out;
   }
 
-  figure:hover .sample {
+  figure:hover .sample,
+  figure:focus-within .sample,
+  figure:active .sample {
     filter: none;
   }
 
-  figcaption {
+  .gallery figcaption {
     margin-top: 6px;
-    font-size: 12px;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    text-align: center;
     color: #444;
   }
 
-  figcaption code {
-    font-size: 11px;
+  .gallery figcaption code {
+    font-size: 0.69rem;
   }
 
   /* The author's seven filter rules, unprefixed: the post's warning that
@@ -92,11 +110,18 @@
   .f-huerotate { filter: hue-rotate(90deg); }
   .f-contrast { filter: contrast(50%) brightness(50%); }
 
+  /* Frame-only: tighter stage padding on narrow frames. */
+  @media (max-width: 480px) {
+    body {
+      padding: 14px;
+    }
+  }
+
   /* Grey hint and captions go too dark on a dark panel. */
   @media (prefers-color-scheme: dark) {
     .hint,
-    figcaption {
-      color: #bbb;
+    .gallery figcaption {
+      color: #bdbdbd;
     }
   }
 
@@ -108,40 +133,42 @@
 </style>
 </head>
 <body>
-<p class="hint">Hover a panel to compare with the unfiltered sample</p>
-<div class="gallery">
-  <figure>
-    <div class="sample" role="img" aria-label="Unfiltered colourful sample"></div>
-    <figcaption><code>none</code> (original)</figcaption>
-  </figure>
-  <figure>
-    <div class="sample f-grayscale" role="img" aria-label="Sample with grayscale filter"></div>
-    <figcaption><code>grayscale(100%)</code></figcaption>
-  </figure>
-  <figure>
-    <div class="sample f-sepia" role="img" aria-label="Sample with sepia filter"></div>
-    <figcaption><code>sepia(100%)</code></figcaption>
-  </figure>
-  <figure>
-    <div class="sample f-blur" role="img" aria-label="Sample with blur filter"></div>
-    <figcaption><code>blur(1px)</code></figcaption>
-  </figure>
-  <figure>
-    <div class="sample f-saturate" role="img" aria-label="Sample with saturate filter"></div>
-    <figcaption><code>saturate(2)</code></figcaption>
-  </figure>
-  <figure>
-    <div class="sample f-invert" role="img" aria-label="Sample with invert filter"></div>
-    <figcaption><code>invert(100%)</code></figcaption>
-  </figure>
-  <figure>
-    <div class="sample f-huerotate" role="img" aria-label="Sample with hue-rotate filter"></div>
-    <figcaption><code>hue-rotate(90deg)</code></figcaption>
-  </figure>
-  <figure>
-    <div class="sample f-contrast" role="img" aria-label="Sample with contrast and brightness filters"></div>
-    <figcaption><code>contrast(50%) brightness(50%)</code></figcaption>
-  </figure>
+<p class="hint">Scroll &#8594; to see all 8 samples &middot; hover, focus or tap a panel to compare</p>
+<div class="gallery-wrap">
+  <div class="gallery">
+    <figure tabindex="0">
+      <div class="sample" role="img" aria-label="Unfiltered colourful sample"></div>
+      <figcaption><code>none</code> (original)</figcaption>
+    </figure>
+    <figure tabindex="0">
+      <div class="sample f-grayscale" role="img" aria-label="Sample with grayscale filter"></div>
+      <figcaption><code>grayscale(100%)</code></figcaption>
+    </figure>
+    <figure tabindex="0">
+      <div class="sample f-sepia" role="img" aria-label="Sample with sepia filter"></div>
+      <figcaption><code>sepia(100%)</code></figcaption>
+    </figure>
+    <figure tabindex="0">
+      <div class="sample f-blur" role="img" aria-label="Sample with blur filter"></div>
+      <figcaption><code>blur(1px)</code></figcaption>
+    </figure>
+    <figure tabindex="0">
+      <div class="sample f-saturate" role="img" aria-label="Sample with saturate filter"></div>
+      <figcaption><code>saturate(2)</code></figcaption>
+    </figure>
+    <figure tabindex="0">
+      <div class="sample f-invert" role="img" aria-label="Sample with invert filter"></div>
+      <figcaption><code>invert(100%)</code></figcaption>
+    </figure>
+    <figure tabindex="0">
+      <div class="sample f-huerotate" role="img" aria-label="Sample with hue-rotate filter"></div>
+      <figcaption><code>hue-rotate(90deg)</code></figcaption>
+    </figure>
+    <figure tabindex="0">
+      <div class="sample f-contrast" role="img" aria-label="Sample with contrast and brightness filters"></div>
+      <figcaption><code>contrast(50%) brightness(50%)</code></figcaption>
+    </figure>
+  </div>
 </div>
 </body>
 </html>

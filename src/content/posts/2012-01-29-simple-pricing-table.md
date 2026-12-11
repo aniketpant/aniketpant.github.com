@@ -22,7 +22,7 @@ The markup is like this.
 ```html
 <ul class="pricing-table">
   <li class="plan">
-    <h1>Basic</h1>
+    <h2 class="plan-name">Basic</h2>
     <div class="content">
       <ul class="features">
         <li><strong>Full</strong> Email Support</li>
@@ -37,7 +37,7 @@ The markup is like this.
     </div>
   </li>
   <li class="plan">
-    <h1>Pro</h1>
+    <h2 class="plan-name">Pro</h2>
     <div class="content">
       <ul class="features">
         <li><strong>Full</strong> Email Support</li>
@@ -52,7 +52,7 @@ The markup is like this.
     </div>
   </li>
   <li class="plan">
-    <h1>Premium</h1>
+    <h2 class="plan-name">Premium</h2>
     <div class="content">
       <ul class="features">
         <li><strong>Full</strong> Email Support</li>
@@ -72,9 +72,6 @@ The markup is like this.
 ## CSS
 
 ```css
-@import url(https://fonts.googleapis.com/css?family=Rokkitt:400,700&display=swap);
-@import url(https://fonts.googleapis.com/css?family=Droid+Sans:400,700&display=swap);
-
 ul.pricing-table {
   display: flex;
   gap: 10px;
@@ -84,38 +81,47 @@ ul.pricing-table {
   margin: 0 auto;
   padding: 0;
   list-style: none;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
 ul.pricing-table li.plan {
   flex: 1 1 0;
   min-width: 0;
   box-shadow: 0 0 10px #999;
-  transition: all 250ms linear;
+  transition: box-shadow 250ms linear;
   border-radius: 10px 10px 0 0;
   overflow: hidden;
 }
 
-ul.pricing-table li.plan:nth-of-type(2n) { transform: scale(1.05) }
+/* The "Best Value!" badge sits on its own line above the plan name, so
+   it never overlaps the header text at any width. */
+ul.pricing-table li.plan:nth-of-type(2n) h2.plan-name {
+  padding-top: 26px;
+}
 
-ul.pricing-table li.plan:nth-of-type(2n) h1:after {
-  background: #9EB550;
-  line-height: 1em;
+ul.pricing-table li.plan:nth-of-type(2n) h2.plan-name::after {
+  background: #9eb550;
+  color: #1c2607;
+  line-height: 1.4;
   text-transform: uppercase;
-  top: 7px;
-  width: 60px;
-  right: -5px;
+  font-weight: 700;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
   content: "Best Value!";
-  padding: 2px 0;
+  padding: 2px 10px;
+  border-radius: 999px;
   position: absolute;
-  font-size: 0.65em;
+  font-size: 0.6rem;
+  white-space: nowrap;
 }
 
 ul.pricing-table li.plan div.content {
   background: #fff;
-  font-family: 'Droid Sans', sans-serif;
   color: #222;
   padding: 8px 10px;
   font-size: 0.78rem;
+  line-height: 1.4;
 }
 
 ul.pricing-table li.plan div.content ul.features {
@@ -125,46 +131,48 @@ ul.pricing-table li.plan div.content ul.features {
 }
 
 ul.pricing-table li.plan div.content ul.features li {
-  margin: 4px 0;
+  margin: 2px 0;
   padding: 0;
 }
 
 ul.pricing-table li.plan div.content p.footnote {
   text-align: center;
-  color: #999;
-  font-size: 0.75em;
+  color: #595959;
+  font-size: 0.75rem;
   margin: 4px 0;
 }
 
 ul.pricing-table li.plan div.content a.button {
-  background: linear-gradient(90deg, #A0B853, #A0CC53);
+  background: linear-gradient(90deg, #5f7a1e, #4e6a12);
   text-align: center;
   box-shadow: 0 0 2px #666;
-  transition: all 250ms linear;
-  font-family: 'Rokkitt', serif;
-  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.25), 0 -1px 1px rgba(0, 0, 0, 0.25);
+  transition: background 250ms linear;
+  text-shadow: 0 1px 1px rgb(0 0 0 / 0.35);
   border-radius: 5px;
   text-transform: uppercase;
   letter-spacing: 1px;
   text-decoration: none;
   max-width: 110px;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: #fff;
   margin: 10px auto;
-  display: block;
   padding: 5px 10px;
-  font-size: 0.85em;
+  font-size: 0.85rem;
 }
 
-ul.pricing-table li.plan div.content a.button:hover { background: linear-gradient(90deg, #A0CC53, #A0B853) }
+ul.pricing-table li.plan div.content a.button:hover { background: linear-gradient(90deg, #4e6a12, #5f7a1e) }
 
 ul.pricing-table li.plan div.content p.price {
   text-align: center;
   font-weight: 700;
-  font-size: 1.8em;
+  font-size: 1.8rem;
   margin: 6px 0 0;
 }
 
-ul.pricing-table li.plan div.content p.price:before {
+ul.pricing-table li.plan div.content p.price::before {
   top: -10px;
   left: -5px;
   content: "$";
@@ -174,19 +182,47 @@ ul.pricing-table li.plan div.content p.price:before {
 
 ul.pricing-table li.plan div.content strong { font-weight: 700 }
 
-ul.pricing-table li.plan div.content hr { color: #eee }
+ul.pricing-table li.plan div.content hr { color: #eee; margin: 4px 0; }
 
-ul.pricing-table li.plan h1 {
+ul.pricing-table li.plan h2.plan-name {
   position: relative;
   text-align: center;
   background: #222;
-  font-family: 'Rokkitt', serif;
-  text-shadow: 0 1px 0 #fff, 0 -1px 0 #000;
   font-weight: 700;
   border-radius: 10px 10px 0 0;
   color: #fff;
-  padding: 10px 0;
+  padding: 10px 4px;
   font-size: 1rem;
+  line-height: 1.4;
   margin: 0;
+}
+
+/* Tighter type on narrow widths so three plans fit a 390px phone
+   without horizontal overflow. */
+@media (max-width: 480px) {
+  ul.pricing-table {
+    gap: 6px;
+  }
+
+  ul.pricing-table li.plan div.content {
+    font-size: 0.75rem;
+    padding: 6px;
+  }
+
+  ul.pricing-table li.plan div.content p.price {
+    font-size: 1.4rem;
+  }
+
+  ul.pricing-table li.plan div.content p.footnote {
+    margin: 2px 0;
+  }
+
+  ul.pricing-table li.plan div.content a.button {
+    margin: 6px auto;
+  }
+
+  ul.pricing-table li.plan h2.plan-name {
+    font-size: 0.9rem;
+  }
 }
 ```
