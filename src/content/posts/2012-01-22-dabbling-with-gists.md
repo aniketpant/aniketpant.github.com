@@ -89,8 +89,6 @@ The HTML goes like this.
 And the CSS for it.
 
 ```css
-@import url(https://fonts.googleapis.com/css?family=Open+Sans:400,700);
-
 a {
   display: block;
   text-decoration: none;
@@ -99,7 +97,8 @@ a {
 ul.mainlist {
   width: 300px;
   margin: 0 auto;
-  font-family: 'Open Sans', sans-serif;
+  /* System stack: the menu effect does not depend on the webfont. */
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   list-style: none;
 }
 
@@ -122,7 +121,8 @@ ul.mainlist li:hover a.title {
 }
 
 ul.mainlist li a.title {
-  color: #0af;
+  /* #0077aa (was #0af) so the title keeps 4.5:1 on white. Same hue. */
+  color: #0077aa;
   text-transform: uppercase;
   font-weight: 700;
   letter-spacing: 0.25em;
@@ -168,25 +168,31 @@ And the last thing I tried yesterday was a little [animation](http://dabblet.com
 
 _image missing_
 
-The HTML markup for it.
+The HTML markup for it. The original hotlinked the Chrome icon over `http://`, which browsers block as mixed content inside the frame, so the demo draws the same four-colour disc with a `conic-gradient` instead.
 
 ```html
-<img class="chrome" src="http://www.wowpedia.org/images/8/89/Chrome.png" />
+<div class="chrome" role="img" aria-label="Spinning four-colour disc"></div>
 ```
 
-And the simple animation.
+And the simple animation. Hovering or tapping the disc speeds the spin up.
 
 ```css
 @keyframes rotate {
-  0% { transform: rotate(0deg) }
-  100% { transform: rotate(360deg) }
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
-img.chrome {
-  width: 10%;
+.chrome {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: conic-gradient(#ea4335 0 33%, #fbbc05 33% 58%, #34a853 58% 83%, #4285f4 83% 100%);
+  -webkit-mask: radial-gradient(circle, transparent 34%, #000 36%);
+  mask: radial-gradient(circle, transparent 34%, #000 36%);
   animation: rotate infinite 1s linear;
 }
-img.chrome:hover {
-  animation: rotate infinite 0.5s linear;
+.chrome:hover,
+.chrome:active {
+  animation-duration: 0.5s;
 }
 ```
 

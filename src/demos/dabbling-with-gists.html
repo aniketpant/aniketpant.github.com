@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dabbling with Gists</title>
 <style>
-  /* Repaired to https: the author's http import is blocked as mixed
-     content inside the iframe, so the font never loaded. */
-  @import url(https://fonts.googleapis.com/css?family=Open+Sans:400,700);
+  /* No webfont: the patterns, menu and spin effects do not depend on
+     Open Sans, so the demo uses the system stack instead of a download. */
 
   :root {
     color-scheme: light dark;
@@ -27,15 +26,17 @@
   }
 
   body {
-    padding: 12px;
+    /* Stage padding: 20px, 14px on narrow screens. Harness only. */
+    padding: 20px;
     min-height: 300px;
-    font-family: 'Open Sans', sans-serif;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   }
 
   .grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 12px;
+    /* Tight gaps so two rows of tiles plus captions fit the 340px frame. */
+    gap: 10px;
     max-width: 640px;
     margin: 0 auto;
   }
@@ -44,11 +45,12 @@
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 4px;
   }
 
   figcaption {
-    font-size: 12px;
+    font-size: 0.75rem;
+    line-height: 1.4;
     color: #555;
   }
 
@@ -74,11 +76,13 @@
   }
 
   /* Menu tile: the author's Smashing-style side menu, shrunk to one
-     section so it fits a tile. */
+     section so it fits a tile. Links keep 40px targets, so the tile scrolls
+     with snap; the caption says so. Harness only: not printed in the post. */
   .menu-tile {
     background: #fff;
-    padding: 8px 10px;
-    overflow: hidden;
+    padding: 4px 10px;
+    overflow-y: auto;
+    scroll-snap-type: y proximity;
   }
 
   .menu-tile a {
@@ -87,13 +91,16 @@
   }
 
   .menu-tile .title {
-    color: #0af;
+    /* #0077aa (was #0af) so the title keeps 4.5:1 on white. Same hue. */
+    color: #0077aa;
     text-transform: uppercase;
     font-weight: 700;
-    font-size: 13px;
+    font-size: 0.8125rem;
+    line-height: 1.4;
     letter-spacing: 0.25em;
     border-bottom: 1px solid rgba(0,0,0,0.1);
-    padding: 2px 4px;
+    padding: 12px 4px;
+    scroll-snap-align: start;
     transition: all 250ms linear;
   }
 
@@ -110,8 +117,10 @@
 
   .menu-tile ul a {
     color: #666;
-    font-size: 13px;
-    padding: 2px 4px;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    padding: 12px 4px;
+    scroll-snap-align: start;
     transition: all 250ms ease-in-out;
   }
 
@@ -145,7 +154,9 @@
     animation: rotate infinite 1s linear;
   }
 
-  .spin-tile:hover .chrome {
+  /* Hover speeds it up, as in the original; :active covers touch. */
+  .spin-tile:hover .chrome,
+  .spin-tile:active .chrome {
     animation-duration: 0.5s;
   }
 
@@ -160,6 +171,11 @@
       background: #1c1c1c;
     }
 
+    /* The #0077aa title is too dim on the dark tile, so lighten it. */
+    .menu-tile .title {
+      color: #4db8e8;
+    }
+
     .menu-tile:hover .title,
     .menu-tile ul a:hover {
       color: #fff;
@@ -167,6 +183,13 @@
 
     .menu-tile ul a {
       color: #bbb;
+    }
+  }
+
+  /* Narrow screens get the 14px stage padding. Harness only. */
+  @media (max-width: 480px) {
+    body {
+      padding: 14px;
     }
   }
 
@@ -197,13 +220,13 @@
         <li><a href="#">Link 3</a></li>
       </ul>
     </div>
-    <figcaption>Smashing-style menu (hover it)</figcaption>
+    <figcaption>Smashing menu (hover, scroll)</figcaption>
   </figure>
   <figure>
     <div class="tile spin-tile">
       <div class="chrome" role="img" aria-label="Spinning four-colour disc"></div>
     </div>
-    <figcaption>Chrome spin (hover to speed up)</figcaption>
+    <figcaption>Chrome spin (hover or tap to speed up)</figcaption>
   </figure>
 </div>
 </body>

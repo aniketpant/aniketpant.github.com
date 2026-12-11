@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Nav Bar Concept</title>
 <style>
-  /* Repaired: https import (http is blocked as mixed content in the frame). */
+  /* Repaired: https import (http is blocked as mixed content in the frame).
+     Kept: the skewed-link effect depends on the Squada One display face. */
   @import url(https://fonts.googleapis.com/css?family=Squada+One&display=swap);
 
   :root {
@@ -29,7 +30,8 @@
     align-items: center;
     justify-content: center;
     min-height: 300px;
-    padding: 16px;
+    /* Stage padding: 20px, 14px on narrow screens. Harness only. */
+    padding: 20px;
   }
 
   /* The Nav Element */
@@ -68,15 +70,17 @@
     font-family: 'Squada One', sans-serif;
     font-size: 1.4em;
     color: #fff;
-    background: #e94220;
+    /* #d23c1c (was #e94220) so white text keeps 4.5:1. Same hue family. */
+    background: #d23c1c;
     padding: 0.7em;
     box-shadow: 1px 1px 1px #b32d12;
     text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5), 0 -1px 0 rgba(255, 255, 255, 0.5);
     transition: all 100ms linear; /* Transitions set for each state */
   }
 
-  /* So, let's change it on hover */
-  .nav a:hover {
+  /* So, let's change it on hover (and on keyboard focus, same look). */
+  .nav a:hover,
+  .nav a:focus-visible {
     background: #b32d12;
     text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5), 0 -1px 0 rgba(255, 255, 255, 0.5);
   }
@@ -90,7 +94,7 @@
   /* Repaired: the post prints "@-keyframes" (invalid); one unprefixed set. */
   @keyframes flicker {
     0% {
-      background: #e94220;
+      background: #d23c1c;
     }
     50% {
       background: #b32d12;
@@ -126,8 +130,13 @@
   }
 
   /* Frame-only: smaller type on narrow widths so four links fit a 390px
-     phone. Not part of the printed snippet. */
+     phone, with padding kept deep enough for 40px targets.
+     Not part of the printed snippet. */
   @media (max-width: 480px) {
+    body {
+      padding: 14px;
+    }
+
     nav {
       border-top-width: 12px;
       border-bottom-width: 12px;
@@ -139,7 +148,7 @@
 
     .nav a {
       font-size: 0.95em;
-      padding: 0.6em;
+      padding: 0.75em 0.6em;
     }
   }
 

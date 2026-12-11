@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pure CSS Business Card</title>
 <style>
-  /* Repaired: https imports (http is blocked as mixed content in the frame). */
+  /* Kept: the card effect depends on these display faces (Monoton for the
+     name, Kreon for the footer), so they stay as https imports. */
   @import url(https://fonts.googleapis.com/css?family=Monoton&display=swap);
   @import url(https://fonts.googleapis.com/css?family=Kreon:400,700&display=swap);
 
@@ -30,7 +31,8 @@
     align-items: center;
     justify-content: center;
     min-height: 300px;
-    padding: 16px;
+    /* Stage padding: 20px, 14px on narrow screens. Harness only. */
+    padding: 20px;
   }
 
   /*-- The Card --*/
@@ -75,7 +77,8 @@
     font-size: 2.2em;
     z-index: 999;
     font-family: 'Monoton', cursive;
-    color: #222;
+    /* #1a1a1a (was #222) so the name keeps 4.5:1 on the card blue. */
+    color: #1a1a1a;
     text-shadow: 0 1px 0 rgba(255,255,255,0.25), 0 -1px 0 rgba(0,0,0,0.25);
     margin: 14px 0 0;
   }
@@ -111,6 +114,10 @@
   /* Frame-only: smaller card and type on narrow widths so nothing overflows
      a 390px phone. Not part of the printed snippet. */
   @media (max-width: 480px) {
+    body {
+      padding: 14px;
+    }
+
     .business-card {
       height: 230px;
     }
