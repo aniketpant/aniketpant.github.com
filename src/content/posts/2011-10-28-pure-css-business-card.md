@@ -86,7 +86,7 @@ And here is the simple CSS.
   font-size: 2.2em;
   z-index: 999;
   font-family: 'Monoton', cursive;
-  color: #222;
+  color: #1a1a1a;
   text-shadow: 0 1px 0 rgba(255,255,255,0.25), 0 -1px 0 rgba(0,0,0,0.25);
   margin: 14px 0 0;
 }
@@ -119,3 +119,5 @@ And here is the simple CSS.
   margin: 2px 0;
 }
 ```
+
+The name uses `#1a1a1a` instead of plain `#222` so it keeps a 4.5:1 contrast on the card blue.

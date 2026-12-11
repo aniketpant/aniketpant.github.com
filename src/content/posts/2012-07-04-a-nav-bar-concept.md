@@ -81,15 +81,17 @@ And now it's time to style the links.
   font-family: 'Squada One', sans-serif;
   font-size: 1.4em;
   color: #fff;
-  background: #e94220;
+  /* #d23c1c (was #e94220) so white text keeps 4.5:1. Same hue family. */
+  background: #d23c1c;
   padding: 0.7em;
   box-shadow: 1px 1px 1px #b32d12;
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5), 0 -1px 0 rgba(255, 255, 255, 0.5);
   transition: all 100ms linear; /* Transitions set for each state */
 }
 
-/* So, let's change it on hover */
-.nav a:hover {
+/* So, let's change it on hover (and on keyboard focus, same look). */
+.nav a:hover,
+.nav a:focus-visible {
   background: #b32d12;
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5), 0 -1px 0 rgba(255, 255, 255, 0.5);
 }
@@ -101,6 +103,8 @@ And now it's time to style the links.
 }
 ```
 
+The link red is darkened a touch (`#d23c1c`) so the white text keeps a 4.5:1 contrast, and the hover rule also covers keyboard focus.
+
 And now we are going to put in the finish touches with the most important part. **The animation.**
 
 The keyframes look like this.
@@ -108,7 +112,7 @@ The keyframes look like this.
 ```css
 @keyframes flicker {
   0% {
-    background: #e94220;
+    background: #d23c1c;
   }
   50% {
     background: #b32d12;
