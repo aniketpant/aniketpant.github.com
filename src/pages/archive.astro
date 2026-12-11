@@ -64,7 +64,7 @@ const years = Array.from(byYear.keys()).sort((a, b) => Number(b) - Number(a));
                           >
                             {post.formattedDate}
                           </time>
-                          <span class="text-[var(--fg)] group-hover:text-[var(--color-secondary)] transition-colors duration-200 font-medium">
+                          <span class="text-[var(--fg)] group-hover:text-[var(--color-secondary)] transition-colors duration-200 font-medium vt-title" style={`--vt-title: vt-${post.slug}`}>
                             {post.title}
                           </span>
                         </a>

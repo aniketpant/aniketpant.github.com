@@ -73,6 +73,8 @@
 /* Smooth scrolling */
 html {
   scroll-behavior: smooth;
+  /* A page that grows past the viewport must not shift the centred column. */
+  scrollbar-gutter: stable;
 }
 
 /* Respect reduced motion */
@@ -90,6 +92,16 @@ html {
   ::view-transition-old(root),
   ::view-transition-new(root) {
     animation: none;
+  }
+  /* The per-title morph below runs on named groups; turn every group off. */
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  /* The mobile menu must appear and disappear instantly. */
+  #mobile-nav {
+    transition: none;
   }
 }
 
@@ -219,7 +231,8 @@ h3 {
   text-wrap: pretty;
 }
 
-/* Keep in-page anchors clear of the sticky header. */
+/* Keep in-page anchors clear of the sticky header. The `text-box` trim
+   below changes only ink alignment, not layout, so this stays as it is. */
 h1[id],
 h2[id],
 h3[id],
@@ -227,6 +240,22 @@ h4[id],
 h5[id],
 h6[id] {
   scroll-margin-top: 5rem;
+}
+
+/* Display type: trim the half-leading so `margin-top` on a heading measures
+   the ink, not the font box. Progressive enhancement: where `text-box` is
+   unsupported the headings keep today's spacing. Checked against the live
+   pages: the `.prose h2` `margin-top: 2.75rem` now reads a touch airier
+   without the half-leading, but the rhythm still holds, so no margin is
+   changed here. Trailing space keeps `trim-both` for the same reason. */
+@supports (text-box: trim-both cap alphabetic) {
+  .prose h1,
+  .prose h2,
+  .prose h3,
+  .lead,
+  .hero-weight {
+    text-box: trim-both cap alphabetic;
+  }
 }
 
 /* Skip link — hidden until it receives focus. */
@@ -681,13 +710,31 @@ button:focus-visible {
   contain-intrinsic-size: auto none auto 40rem;
 }
 
-/* View Transitions */
+/* View Transitions: the root cross-fades. */
 ::view-transition-old(root) {
   animation: fadeOut 0.2s ease-out both;
 }
 
 ::view-transition-new(root) {
   animation: fadeIn 0.3s ease-out both;
+}
+
+/* Post titles morph between a listing and the post page instead of fading.
+   Each title element carries `--vt-title: vt-<slug>` inline (slugs are
+   `[a-z0-9-]`, so the result is a valid `<custom-ident>`), and this one
+   rule gives it its transition name. The root fade above is untouched; the
+   group duration below keeps the morph short and calm. Unsupported
+   browsers ignore the block and keep the root fade. */
+@supports (view-transition-name: none) {
+  .vt-title,
+  [style*='--vt-title'] {
+    view-transition-name: var(--vt-title);
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 250ms;
+    animation-timing-function: ease;
+  }
 }
 
 @keyframes fadeOut {
@@ -705,6 +752,32 @@ button:focus-visible {
   }
   to {
     opacity: 1;
+  }
+}
+
+/* Mobile menu: fade and slide from `display: none` without JavaScript
+   changes. The existing script toggles Tailwind's `hidden` (display),
+   and `transition-behavior: allow-discrete` lets the fade run in both
+   directions: on close, `display` flips at the end of the fade; on open,
+   `@starting-style` supplies the hidden end as the start. About 180ms
+   with 8px of movement on the existing `--ease-out-expo` token.
+   Unsupported browsers get an instant show/hide, as before. */
+#mobile-nav {
+  transition:
+    opacity 180ms var(--ease-out-expo),
+    transform 180ms var(--ease-out-expo),
+    display 180ms allow-discrete;
+}
+
+#mobile-nav.hidden {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+@starting-style {
+  #mobile-nav:not(.hidden) {
+    opacity: 0;
+    transform: translateY(-8px);
   }
 }
 

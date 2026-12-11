@@ -118,7 +118,7 @@ const nextFive = sortedPosts.slice(5, 10);
                         {post.relativeTime}
                       </time>
                       <div class="flex-1 min-w-0">
-                        <h3 class="text-xl md:text-2xl font-serif font-semibold text-[var(--fg)] group-hover:text-[var(--color-secondary)] transition-colors duration-200 leading-snug">
+                        <h3 class="text-xl md:text-2xl font-serif font-semibold text-[var(--fg)] group-hover:text-[var(--color-secondary)] transition-colors duration-200 leading-snug vt-title" style={`--vt-title: vt-${post.slug}`}>
                           {post.title}
                         </h3>
                         {post.excerpt && (
@@ -170,7 +170,7 @@ const nextFive = sortedPosts.slice(5, 10);
                     >
                       {post.relativeTime}
                     </time>
-                    <span class="text-[var(--fg-muted)] group-hover:text-[var(--color-tertiary)] transition-colors duration-200 font-medium">
+                    <span class="text-[var(--fg-muted)] group-hover:text-[var(--color-tertiary)] transition-colors duration-200 font-medium vt-title" style={`--vt-title: vt-${post.slug}`}>
                       {post.title}
                     </span>
                   </a>
