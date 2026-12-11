@@ -4,36 +4,42 @@ import { getDemo } from '../utils/demos';
 interface Props {
   id: string;
   title: string;
+  /** Overrides the demo's own `<meta name="demo-height">`. */
   height?: number;
   caption?: string;
 }
 
-const { id, title, height = 280, caption } = Astro.props;
-const html = getDemo(id);
+const { id, title, height, caption } = Astro.props;
+const demo = getDemo(id);
 
-if (!html) {
+if (!demo) {
   console.warn(
     `[DemoFrame] no demo file for id "${id}" (looked in src/demos/*.html)`,
   );
 }
+
+// A demo states its natural height, so a short effect is not dropped into a
+// tall empty box. The frame cannot measure itself: the sandbox gives it
+// another origin.
+const frameHeight = height ?? demo?.height ?? 280;
 ---
 
 {
-  html && (
+  demo && (
     <figure class="my-6">
       <div class="overflow-hidden rounded-[10px] border border-[var(--border)] bg-[var(--surface)]">
         <iframe
-          srcDoc={html}
+          srcDoc={demo.html}
           sandbox="allow-scripts allow-popups allow-forms"
           loading="lazy"
           title={title}
-          style={`height:${height ?? 280}px`}
+          style={`height:${frameHeight}px`}
           class="demo-frame"
         />
       </div>
       <details class="demo-code">
         <summary>View code</summary>
-        <pre><code>{html}</code></pre>
+        <pre><code>{demo.html}</code></pre>
       </details>
       {caption && <figcaption class="meta mt-3 max-w-[62ch]">{caption}</figcaption>}
     </figure>
