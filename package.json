@@ -20,17 +20,17 @@
   },
   "packageManager": "bun@1.4.2",
   "dependencies": {
-    "@astrojs/rss": "^4.0.19",
-    "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
     "@tailwindcss/typography": "^0.5.20",
-    "@tailwindcss/vite": "^4.3.3",
-    "astro": "^7.3.3",
-    "tailwindcss": "^4.3.3"
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@types/node": "^22.13.10",
     "pele": "^1.13.0",
-    "prettier": "^3.5.3",
+    "prettier": "^3.10.3",
     "prettier-plugin-astro": "^0.14.1",
     "typescript": "^5.8.2"
   }
